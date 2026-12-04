@@ -21,21 +21,8 @@ if errorlevel 1 (
 echo [INFO] Python found!
 echo.
 
-REM Create virtual environment
-echo [INFO] Creating virtual environment...
-if exist "venv" (
-    echo [INFO] Virtual environment already exists.
-) else (
-    python -m venv venv
-    echo [OK] Virtual environment created.
-)
-
-REM Activate and install
 echo [INFO] Installing dependencies...
-call venv\Scripts\activate.bat
-pip install --upgrade pip
-pip install -r requirements.txt
-
+pip install openai
 echo.
 echo  ============================================
 echo    Installation complete!
