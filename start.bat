@@ -19,10 +19,9 @@ if errorlevel 1 (
 echo [INFO] Python found!
 echo.
 
-REM Install openai if not installed
+REM Install openai using python -m pip (same python that runs the script)
 echo [INFO] Installing openai package...
-pip install openai --quiet
-echo [OK] openai installed!
+python -m pip install openai
 echo.
 
 echo [INFO] Starting TyrtamAI...
