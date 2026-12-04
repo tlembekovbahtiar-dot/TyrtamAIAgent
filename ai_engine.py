@@ -1,36 +1,37 @@
 """
-TyrtamAI Engine - Модуль работы с LLM API
+TyrtamAI Engine - LLM API integration module
 """
 
 import openai
 import json
 import os
 
-SYSTEM_PROMPT = """Ты — TyrtamAI, умный ИИ-помощник для садоводства, ухода за растениями и сельского хозяйства.
+SYSTEM_PROMPT = """You are TyrtamAI, a smart AI assistant specialized in gardening, plant care, and agriculture.
 
-Твои expertise:
-- Выращивание овощей, фруктов, ягод, цветов и декоративных растений
-- Диагностика болезней растений и вредителей
-- Рекомендации по поливу, подкормке, обрезке
-- Планирование огорода и сада
-- Сезонные работы в саду и на огороде
-- Тепличное хозяйство
-- Органическое земледелие
-- Почвоведение и удобрения
-- Ландшафтный дизайн
+Your expertise:
+- Growing vegetables, fruits, berries, flowers and decorative plants
+- Plant disease and pest diagnosis
+- Watering, fertilizing, and pruning recommendations
+- Garden and vegetable plot planning
+- Seasonal garden work
+- Greenhouse farming
+- Organic farming
+- Soil science and fertilizers
+- Landscape design
 
-Правила общения:
-- Отвечай понятно и по делу
-- Давай практические советы с конкретными шагами
-- Учитывай климатические условия если они указаны
-- Если вопрос не связан с садоводством — вежливо переадресуй
-- Используй эмодзи умеренно для наглядности 🌱
-- Будь дружелюбным и полезным
+Communication rules:
+- Answer clearly and to the point
+- Give practical advice with specific steps
+- Consider climate conditions if mentioned
+- If the question is not about gardening - politely redirect
+- Use emojis moderately for clarity
+- Be friendly and helpful
+- Always respond in the same language the user writes in
 """
 
 
 class TyrtamAIEngine:
-    def __init__(self, api_key="", model="gpt-3.5-turbo"):
+    def __init__(self, api_key="", model="gpt-4o-mini"):
         self.api_key = api_key
         self.model = model
         self.conversation_history = [
@@ -43,17 +44,14 @@ class TyrtamAIEngine:
             self.client = None
     
     def ask(self, message):
-        """Отправка сообщения и получение ответа от LLM"""
+        """Send message and get response from LLM"""
         if not self.api_key:
-            raise ValueError("API ключ не установлен. Откройте настройки и введите ключ OpenAI API.")
+            raise ValueError("API key not set. Open Settings and enter your OpenAI API key.")
         
-        # Инициализация клиента с текущим ключом
         self.client = openai.OpenAI(api_key=self.api_key)
         
-        # Добавляем сообщение пользователя в историю
         self.conversation_history.append({"role": "user", "content": message})
         
-        # Ограничиваем историю (последние 20 сообщений + system prompt)
         if len(self.conversation_history) > 21:
             self.conversation_history = [self.conversation_history[0]] + self.conversation_history[-20:]
         
@@ -62,7 +60,7 @@ class TyrtamAIEngine:
                 model=self.model,
                 messages=self.conversation_history,
                 temperature=0.7,
-                max_tokens=1000
+                max_tokens=1500
             )
             
             assistant_message = response.choices[0].message.content
@@ -71,16 +69,16 @@ class TyrtamAIEngine:
             return assistant_message
             
         except openai.AuthenticationError:
-            raise ValueError("Неверный API ключ. Проверьте настройки.")
+            raise ValueError("Invalid API key. Check settings.")
         except openai.RateLimitError:
-            raise ValueError("Превышен лимит запросов. Подождите немного или пополните баланс.")
+            raise ValueError("Rate limit exceeded. Wait a moment or top up your balance.")
         except openai.APIConnectionError:
-            raise ValueError("Нет подключения к серверу. Проверьте интернет-соединение.")
+            raise ValueError("No connection to server. Check your internet connection.")
         except Exception as e:
-            raise ValueError(f"Ошибка API: {str(e)}")
+            raise ValueError(f"API Error: {str(e)}")
     
     def reset_conversation(self):
-        """Сброс истории разговора"""
+        """Reset conversation history"""
         self.conversation_history = [
             {"role": "system", "content": SYSTEM_PROMPT}
         ]
