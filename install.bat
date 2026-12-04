@@ -22,7 +22,7 @@ echo [INFO] Python found!
 echo.
 
 echo [INFO] Installing dependencies...
-pip install openai
+python -m pip install openai
 echo.
 echo  ============================================
 echo    Installation complete!
