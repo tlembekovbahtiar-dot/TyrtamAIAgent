@@ -1,62 +1,52 @@
-# 🌱 TyrtamAI
+# TyrtamAI
 
-**TyrtamAI** — автономный ИИ-помощник для садоводства, ухода за растениями и сельского хозяйства.
+**TyrtamAI** is an autonomous AI assistant for gardening, plant care, and agriculture.
 
-## О программе
+## About
 
-TyrtamAI использует искусственный интеллект (LLM) для помощи садоводам и агрономам. Программа отвечает на вопросы о выращивании растений, диагностике болезней, планировании посадок, уходе за садом и многом другом.
+TyrtamAI uses artificial intelligence (LLM) to help gardeners and farmers. The program answers questions about growing plants, diagnosing diseases, planning plantings, garden care, and much more.
 
-### Возможности:
-- 🌿 Консультации по уходу за растениями
-- 🐛 Диагностика болезней и вредителей
-- 📅 Планирование сезонных работ
-- 💧 Рекомендации по поливу и подкормке
-- 🌡️ Советы по подготовке к сезонам
-- 🏡 Помощь в ландшафтном дизайне
+### Features:
+- Plant care consultations
+- Disease and pest diagnosis
+- Seasonal work planning
+- Watering and fertilizing recommendations
+- Seasonal preparation tips
+- Landscape design assistance
 
-## Быстрый старт
+## Quick Start
 
-### Требования:
+### Requirements:
 - Python 3.8+
-- Интернет-соединение
-- API ключ OpenAI (получить на [platform.openai.com](https://platform.openai.com))
+- Internet connection
+- OpenAI API key (get at [platform.openai.com](https://platform.openai.com))
 
-### Установка и запуск:
+### Installation and Launch:
 
-1. **Двойной клик на `start.bat`** — программа автоматически установит зависимости и запустится.
+1. **Double-click `start.bat`** - the program will automatically install dependencies and launch.
 
-   Или вручную:
+   Or manually:
    ```bash
    pip install -r requirements.txt
    python main.py
    ```
 
-2. При первом запуске нажмите **"⚙️ Настройки API"** и введите ваш OpenAI API ключ.
+2. Ask gardening questions!
 
-3. Задавайте вопросы о садоводстве!
-
-## Структура проекта
+## Project Structure
 
 ```
 TyrtamAIAgent/
-├── main.py           # Главный файл с GUI интерфейсом
-├── ai_engine.py      # Модуль работы с LLM API
-├── requirements.txt  # Зависимости Python
-├── start.bat         # Быстрый запуск (Windows)
-├── install.bat       # Установка зависимостей (Windows)
-└── README.md         # Документация
+- main.py           - Main file with GUI interface
+- ai_engine.py      - LLM API integration module
+- requirements.txt  - Python dependencies
+- start.bat         - Quick launch (Windows)
+- install.bat       - Install dependencies (Windows)
+- README.md         - Documentation
 ```
 
-## Как получить API ключ
+## Technologies
 
-1. Перейдите на [platform.openai.com](https://platform.openai.com)
-2. Зарегистрируйтесь / войдите
-3. Перейдите в **API Keys**
-4. Создайте новый ключ
-5. Вставьте его в настройках программы
-
-## Технологии
-
-- **Python** — основной язык
-- **Tkinter** — графический интерфейс
-- **OpenAI API** — языковая модель (GPT)
+- **Python** - main language
+- **Tkinter** - graphical interface
+- **OpenAI API** - language model (GPT)
