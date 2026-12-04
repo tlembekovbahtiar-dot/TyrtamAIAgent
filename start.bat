@@ -1,41 +1,43 @@
 @echo off
-chcp 65001 >nul
-title TyrtamAI - Умный помощник садовода
+title TyrtamAI - Smart Garden Assistant
 echo.
-echo  ╔══════════════════════════════════════════╗
-echo  ║   🌱 TyrtamAI - Умный помощник садовода ║
-echo  ╚══════════════════════════════════════════╝
+echo  ============================================
+echo    TyrtamAI - Smart Garden Assistant
+echo  ============================================
 echo.
 
-REM Проверка наличия Python
+REM Check Python
 python --version >nul 2>&1
 if errorlevel 1 (
-    echo [ОШИБКА] Python не найден!
-    echo Установите Python с https://python.org
-    echo При установке отметьте "Add Python to PATH"
+    echo [ERROR] Python not found!
+    echo Install Python from https://python.org
+    echo Make sure to check "Add Python to PATH"
     pause
     exit /b 1
 )
 
-REM Проверка установки зависимостей
+echo [INFO] Python found!
+echo.
+
+REM Check virtual environment
 if not exist "venv" (
-    echo [INFO] Создаю виртуальное окружение...
+    echo [INFO] Creating virtual environment...
     python -m venv venv
-    echo [INFO] Установка зависимостей...
+    echo [INFO] Installing dependencies...
     call venv\Scripts\activate.bat
     pip install -r requirements.txt
-    echo [OK] Установка завершена!
+    echo [OK] Installation complete!
     echo.
 ) else (
     call venv\Scripts\activate.bat
 )
 
-echo [INFO] Запуск TyrtamAI...
+echo [INFO] Starting TyrtamAI...
 echo.
 python main.py
 
 if errorlevel 1 (
     echo.
-    echo [ОШИБКА] Программа завершилась с ошибкой.
+    echo [ERROR] Program crashed.
     pause
 )
