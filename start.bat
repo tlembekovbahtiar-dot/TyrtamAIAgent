@@ -19,18 +19,11 @@ if errorlevel 1 (
 echo [INFO] Python found!
 echo.
 
-REM Check virtual environment
-if not exist "venv" (
-    echo [INFO] Creating virtual environment...
-    python -m venv venv
-    echo [INFO] Installing dependencies...
-    call venv\Scripts\activate.bat
-    pip install -r requirements.txt
-    echo [OK] Installation complete!
-    echo.
-) else (
-    call venv\Scripts\activate.bat
-)
+REM Install openai if not installed
+echo [INFO] Installing openai package...
+pip install openai --quiet
+echo [OK] openai installed!
+echo.
 
 echo [INFO] Starting TyrtamAI...
 echo.
